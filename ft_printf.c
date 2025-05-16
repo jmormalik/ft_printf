@@ -6,34 +6,32 @@
 /*   By: jaemyu <jaemyu@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/14 19:15:42 by jaemyu            #+#    #+#             */
-/*   Updated: 2025/05/15 23:28:29 by jaemyu           ###   ########.fr       */
+/*   Updated: 2025/05/17 01:02:38 by jaemyu           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-static int	check_type(char c, va_list arg)
+static int	check_type(char c, va_list arg, int *count)
 {
-	int	count;
-
-	count = 0;
 	if (c == 'c')
-		count += print_char(va_arg(arg, int));
+		return (print_char(va_arg(arg, int), count));
 	else if (c == 's')
-		count += print_str(va_arg(arg, char *));
+		return (print_str(va_arg(arg, char *), count));
 	else if (c == 'p')
-		count += print_ptr((unsigned long)va_arg(arg, void *));
+		return (print_ptr((unsigned long)va_arg(arg, void *), count));
 	else if (c == 'd' || c == 'i')
-		count += print_nbr(va_arg(arg, int));
+		return (print_nbr(va_arg(arg, int), count));
 	else if (c == 'u')
-		count += print_unbr(va_arg(arg, unsigned int));
+		return (print_unbr(va_arg(arg, unsigned int), count));
 	else if (c == 'x')
-		count += print_hex(va_arg(arg, unsigned int), 0);
+		return (print_hex(va_arg(arg, unsigned int), 0, count));
 	else if (c == 'X')
-		count += print_hex(va_arg(arg, unsigned int), 1);
+		return (print_hex(va_arg(arg, unsigned int), 1, count));
 	else if (c == '%')
-		count += print_char('%');
-	return (count);
+		return (print_char('%', count));
+	else
+		return (1);
 }
 
 int	ft_printf(const char *format, ...)
@@ -48,10 +46,12 @@ int	ft_printf(const char *format, ...)
 		if (*format == '%' && *(format + 1))
 		{
 			format++;
-			count += check_type(*format, ap);
+			if (check_type(*format, ap, &count))
+				return (-1);
 		}
 		else
-			count += print_char(*format);
+			if (print_char(*format, &count))
+				return (-1);
 		format++;
 	}
 	va_end(ap);

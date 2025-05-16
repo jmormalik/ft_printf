@@ -17,11 +17,11 @@
 # include "./libft/libft.h"
 
 int	ft_printf(const char *format, ...);
-int	print_char(char c);
-int	print_hex(unsigned long n, int is_upper);
-int	print_nbr(int n);
-int	print_ptr(unsigned long value);
-int	print_str(char *s);
-int	print_unbr(unsigned int nb);
+int	print_char(char c, int *count);
+int	print_hex(unsigned long n, int upper, int *count);
+int	print_nbr(int n, int *count);
+int	print_ptr(unsigned long value, int *count);
+int	print_str(char *s, int *count);
+int	print_unbr(unsigned int nb, int *count);
 
 #endif

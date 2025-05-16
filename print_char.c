@@ -6,13 +6,17 @@
 /*   By: jaemyu <jaemyu@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/15 14:50:55 by jaemyu            #+#    #+#             */
-/*   Updated: 2025/05/15 22:33:19 by jaemyu           ###   ########.fr       */
+/*   Updated: 2025/05/17 01:01:35 by jaemyu           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-int	print_char(char c)
+int	print_char(char c, int *count)
 {
-	return (write(1, &c, 1));
+	if (write(1, &c, 1) != -1)
+		*count += 1;
+	else
+		return (1);
+	return (0);
 }
